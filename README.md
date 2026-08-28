@@ -124,6 +124,17 @@ pnpm install
 pnpm dev
 ```
 
+## ✍️ 发布新文章
+
+1. 在 `src/content/posts/` 新建 `.md` 文件；只有需要导入组件或 JSX 时才使用 `.mdx`。
+2. 在 VS Code 编辑器中输入 `post`，选择 **Blog Template**，填写标题、标签和摘要。模板默认使用 `draft: true`，不会公开发布。
+3. 使用 `pnpm astro dev --background` 启动本地预览；用 `pnpm astro dev stop` 停止。
+4. 预览确认后把 `draft` 改为 `false`，运行 `pnpm run build`。
+5. 在 VS Code **Source Control** 中检查变更，点击 `+` 暂存文章和图片，填写提交说明并点击 **Commit**，最后点击 **Sync Changes** 或 **Push**。
+6. GitHub 的 `main` 分支发生 push 后，已正确连接的 Vercel 项目会自动构建并发布；正常情况下不需要在 Vercel 点击 Deploy 或 Redeploy。
+
+图片推荐放在 `src/assets/` 或文章附近，并使用 Markdown 图片语法引用。完整字段说明、上线检查和故障排除参见 [博客上传与发布工作文档](BLOG_PUBLISHING_WORKFLOW.md)。
+
 ## Google Site Verification (optional)
 
 You can add your [Google Site Verification HTML tag](https://support.google.com/webmasters/answer/9008080#meta_tag_verification&zippy=%2Chtml-tag) by setting `site.googleVerification` in `astro-paper.config.ts`:

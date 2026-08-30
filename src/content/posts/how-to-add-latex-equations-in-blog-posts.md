@@ -3,6 +3,7 @@ author: Alberto Perdomo
 pubDatetime: 2024-09-08T20:58:52.737Z
 modDatetime: 2025-03-22T09:25:46.734Z
 title: 在 Astro 博客中添加 LaTeX 数学公式
+draft: true
 tags:
   - Astro
   - LaTeX

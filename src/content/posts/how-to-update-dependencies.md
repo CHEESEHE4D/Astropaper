@@ -3,7 +3,7 @@ title: 如何安全更新 AstroPaper 依赖
 author: Sat Naing
 pubDatetime: 2023-07-20T15:33:05.569Z
 featured: false
-draft: false
+draft: true
 ogImage: ../../assets/images/forrest-gump-quote.png
 tags:
   - AstroPaper

@@ -3,7 +3,7 @@ author: 黄文乐
 pubDatetime: 2026-08-03
 title: 如何使用 Git Hooks 自动设置文章创建和修改日期
 featured: false
-draft: false
+draft: true
 tags:
   - AstroPaper
   - Git

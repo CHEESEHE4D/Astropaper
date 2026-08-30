@@ -4,7 +4,7 @@ pubDatetime: 2024-07-25T11:11:53Z
 modDatetime: 2025-03-12T12:28:53Z
 title: 在 AstroPaper 中接入 Giscus 评论
 featured: false
-draft: false
+draft: true
 tags:
   - AstroPaper
   - 评论系统

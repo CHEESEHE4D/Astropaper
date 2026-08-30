@@ -5,7 +5,7 @@ modDatetime: 2026-06-03T00:00:00.000Z
 title: 为 AstroPaper 文章生成动态社交分享图
 slug: dynamic-og-image-generation-in-astropaper-blog-posts
 featured: false
-draft: false
+draft: true
 tags:
   - AstroPaper
   - SEO

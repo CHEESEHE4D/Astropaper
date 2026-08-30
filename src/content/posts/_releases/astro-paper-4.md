@@ -4,7 +4,7 @@ pubDatetime: 2024-01-04T09:30:41.816Z
 title: AstroPaper 4.0 发布说明
 slug: astro-paper-v4
 featured: false
-draft: false
+draft: true
 ogImage: ../../../assets/images/AstroPaper-v4.png
 tags:
   - AstroPaper

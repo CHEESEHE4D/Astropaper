@@ -2,84 +2,41 @@
 author: Sat Naing
 pubDatetime: 2022-12-28T04:59:04.866Z
 modDatetime: 2026-06-03T00:00:00.000Z
-title: Dynamic OG image generation in AstroPaper blog posts
+title: 为 AstroPaper 文章生成动态社交分享图
 slug: dynamic-og-image-generation-in-astropaper-blog-posts
 featured: false
 draft: false
 tags:
-  - docs
-  - release
-description: New feature in AstroPaper v1.4.0, introducing dynamic OG image generation for blog posts.
+  - AstroPaper
+  - SEO
+description: 介绍 AstroPaper 如何为每篇文章自动生成 Open Graph 社交分享图片。
 ---
 
-New feature in AstroPaper v1.4.0, introducing dynamic OG image generation for blog posts.
+Open Graph 图片通常会在文章链接分享到社交平台或聊天软件时显示。清晰的标题和统一的视觉风格可以帮助读者快速识别内容。
 
-![Dynamic OG image generation in AstroPaper blog posts](/posts/dynamic-og-image-generation-in-astropaper-blog-posts/index.png)
+AstroPaper 可以根据文章标题、作者和站点信息自动生成分享图。只要在配置中启用动态图片：
 
-## Table of contents
-
-## Intro
-
-OG images (aka Social Images) play an important role in social media engagements. In case you don't know what OG image means, it is an image displayed whenever we share our website URL on social media such as Facebook, Discord etc.
-
-> The Social Image used for Twitter is technically not called OG image. However, in this post, I'll be using the term OG image for all types of Social Images.
-
-## Default/Static OG image (the old way)
-
-AstroPaper already provided a way to add an OG image to a blog post. The author can specify the OG image in the frontmatter `ogImage`. Even when the author doesn't define the OG image in the frontmatter, the default OG image will be used as a fallback (in this case `public/default-og.jpg`). But the problem is that the default OG image is static, which means every blog post that does not include an OG image in the frontmatter will always use the same default OG image despite each post title/content being different from others.
-
-## Dynamic OG Image
-
-Generating a dynamic OG image for each post allows the author to avoid specifying an OG image for every single blog post. Besides, this will prevent the fallback OG image from being identical to all blog posts.
-
-In AstroPaper v1.4.0, Vercel's [Satori](https://github.com/vercel/satori) package is used for dynamic OG image generation.
-
-In AstroPaper v6+, the same idea remains (Satori renders SVG, then PNG is produced via [Sharp](https://sharp.pixelplumbing.com/)), but fonts are sourced from Astro's **Fonts** configuration and loaded via [`experimental_getFontFileURL()`](https://astro.build/blog/astro-620/) so OG generation can reuse the same font pipeline as the site.
-
-Dynamic OG images will be generated at build time for blog posts that:
-
-- don't include OG image in the frontmatter
-- are not marked as draft.
-
-## Anatomy of AstroPaper dynamic OG image
-
-Dynamic OG images include _the blog post title_, _author name_, and _site title_. Author name and site title are retrieved from `site.author` and `site.title` in `astro-paper.config.ts`. The title is generated from the blog post frontmatter `title`.
-
-![Example Dynamic OG Image link](https://user-images.githubusercontent.com/53733092/209704501-e9c2236a-3f4d-4c67-bab3-025aebd63382.png)
-
-### Issue with Non-Latin Characters
-
-> [!CAUTION]
-> Titles with non-latin characters won't display properly out of the box. Switch the Google font family to one that covers your writing system, and include **both** `400` and `700` weights — Satori uses separate buffers for regular and bold, so missing either causes mismatched rendering.
-
-```ts file="astro.config.ts"
-import { defineConfig, fontProviders } from "astro/config";
-
-export default defineConfig({
-  fonts: [
-    {
-      // Example: Japanese coverage (pick what you need for your audience)
-      name: "Noto Sans JP",
-      cssVariable: "--font-google-sans-code",
-      provider: fontProviders.google(),
-      fallbacks: ["monospace"],
-      weights: [400, 700],
-      styles: ["normal", "italic"],
-      formats: ["woff", "ttf"],
-    },
-  ],
-});
+```ts
+features: {
+  dynamicOgImage: true,
+}
 ```
 
-If you change `cssVariable`, also update the matching key in:
+构建时会为文章生成对应的图片路由。如果某篇文章在 frontmatter 中设置了 `ogImage`，则优先使用指定图片。
 
-- `src/pages/og.png.ts`
-- `src/pages/posts/[...slug]/index.png.ts`
+```yaml
+---
+title: "文章标题"
+ogImage: ./assets/share-cover.png
+---
+```
 
-> Check out [this PR](https://github.com/satnaing/astro-paper/pull/318) for more info.
+`ogImage` 既可以是本地图片，也可以是远程 URL。使用本地图片时应确认路径相对于文章文件正确，并在正式构建中检查资源是否成功生成。
 
-> [!WARNING] Caveats
->
-> - **Build time** grows with content volume — one PNG per eligible post is generated at build time. Generation is faster in v6 (PR [#632](https://github.com/satnaing/astro-paper/pull/632)), but on very large sites you can disable it with `features.dynamicOgImage: false` in `astro-paper.config.ts`.
-> - **RTL languages** are not supported yet.
-> - **Emoji** in titles can be tricky — some may not render correctly.
+动态图片依赖站点字体和图片渲染逻辑。修改字体后，建议重新运行：
+
+```sh
+pnpm run build
+```
+
+然后检查 `dist/posts/文章路径/index.png` 是否存在。生产域名也必须在站点配置中填写正确，社交平台才能抓取到完整的绝对地址。

@@ -4,7 +4,7 @@ export default defineAstroPaperConfig({
   site: {
     url: "https://cheesehead0128.vercel.app",
     title: "Cheesehead",
-    description: "A minimal, responsive and SEO-friendly Astro blog theme.",
+    description: "一个简洁、快速、响应式并且对搜索引擎友好的中文博客。",
     author: "Wenle Huang",
     profile: "https://github.com/CHEESEHE4D",
     ogImage: "default-og.jpg",

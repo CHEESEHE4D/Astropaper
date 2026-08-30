@@ -1,89 +1,50 @@
 ---
-title: How Do I Develop My Terminal Portfolio Website with React
+title: 我是如何用 React 开发终端风格作品集的
 author: Sat Naing
 pubDatetime: 2022-06-09T03:42:51Z
-slug: how-do-i-develop-my-terminal-portfolio-website-with-react
 featured: false
 draft: false
 tags:
-  - JavaScript
-  - ReactJS
-  - ContextAPI
-  - Styled-Components
-  - TypeScript
-description:
-  "EXAMPLE POST: Developing a terminal-like website using ReactJS, TypeScript and Styled-Components.
-  Includes features like autocomplete, multiple themes, command hints etc."
-timezone: "Asia/Yangon"
+  - React
+  - 作品集
+  - 前端开发
+description: 介绍终端风格个人作品集的界面设计、命令系统和实现思路。
 ---
 
-> This article is originally from my [blog post](https://satnaing.dev/blog/posts/how-do-i-develop-my-terminal-portfolio-website-with-react). I put this article to demonstrate how you can write blog posts/articles using AstroPaper theme.
+终端风格作品集把传统导航变成命令输入体验。它很适合展示前端交互能力，但仍然需要照顾不熟悉命令行的访客。
 
-Developing a terminal-like website using ReactJS, TypeScript and Styled-Components. Includes features like autocomplete, multiple themes, command hints etc.
+## 设计命令
 
-![Sat Naing's Terminal Portfolio](https://satnaing.dev/_ipx/w_2048,q_75/https%3A%2F%2Fres.cloudinary.com%2Fnoezectz%2Fimage%2Fupload%2Fv1654754125%2FSatNaing%2Fterminal-screenshot_gu3kkc.png?url=https%3A%2F%2Fres.cloudinary.com%2Fnoezectz%2Fimage%2Fupload%2Fv1654754125%2FSatNaing%2Fterminal-screenshot_gu3kkc.png&w=2048&q=75)
+先定义一组简单、容易猜测的命令：
 
-## Table of contents
+- `help`：显示帮助
+- `about`：查看个人介绍
+- `projects`：列出项目
+- `contact`：显示联系方式
+- `clear`：清空终端
 
-## Intro
+页面首次打开时应主动显示提示，而不是让访客面对一个空白输入框。
 
-Recently, I've developed and published my portfolio + a blog. I’m glad I got some good feedback for it. Today, I want to introduce my new terminal-like portfolio website. It is developed using ReactJS, TypeScript. I got this idea from CodePen and YouTube.
+## React 状态
 
-## Tech Stack
+可以用数组保存命令历史，用当前输入状态控制命令行。提交命令后，将输入和输出追加到历史记录中，再清空输入框。
 
-This project is a frontend project without any backend codes. The UI/UX part is designed in Figma. For the frontend user-interface, I chose React over pain JavaScript and NextJS. Why?
+```tsx
+const [history, setHistory] = useState<Entry[]>([]);
+const [command, setCommand] = useState("");
 
-- Firstly, I want to write declarative code. Managing HTML DOM using JavaScript imperatively is really tedious.
-- Secondly, because it is React!!! It is fast, and reliable.
-- Lastly, I don’t need much of the SEO features, routing and image optimization provided by NextJS.
+function runCommand(value: string) {
+  setHistory(items => [...items, execute(value)]);
+  setCommand("");
+}
+```
 
-And of course there's TypeScript for type checking.
+命令解析应忽略首尾空格，并对大小写做统一处理。未知命令要给出明确提示，例如“未找到命令，请输入 help”。
 
-For styling, I took a different approach than what I usually do. Instead of choosing Pure CSS, Sass, or Utility CSS Framework like TailwindCSS, I chose the CSS-in-JS way (Styled-Components). Although I’ve known about Styled-Components for some time, I’ve never tried it out. So, the writing style and structures of Styled-Components in this project may not be very organized or very good.
+## 可访问性
 
-This project doesn’t need very complex state management. I just use ContextAPI in this project for multiple theming and to avoid prop drilling.
+终端效果不能牺牲基本可用性。输入框需要标签和清晰焦点状态；文字颜色必须有足够对比度；链接仍应支持键盘访问；重要内容最好同时提供普通导航入口。
 
-Here’s a quick recap for the tech stack.
+## 部署
 
-- Frontend: [ReactJS](https://reactjs.org/ "React Website"), [TypeScript](https://www.typescriptlang.org/ "TypeScript Website")
-- Styling: [Styled-Components](https://styled-components.com/ "Styled-Components Website")
-- UI/UX: [Figma](https://figma.com/ "Figma Website")
-- State Management: [ContextAPI](https://reactjs.org/docs/context.html "React ContextAPI")
-- Deployment: [Netlify](https://www.netlify.com/ "Netlify Website")
-
-## Features
-
-Here are some features of the project.
-
-### Multiple Themes
-
-Users can change multiple themes. At the time of writing this post, there are 5 themes; and more themes will probably be added in the future. The selected theme is saved in local storage so that the theme won’t change on page refresh.
-
-![Setting different theme](https://i.ibb.co/fSTCnWB/terminal-portfolio-multiple-themes.gif)
-
-### Command-line Completion
-
-To look and feel as close to the actual terminal as possible, I put a command-line completion feature which auto fills in partially typed commands by simply pressing ‘Tab’ or ‘Ctrl + i’.
-
-![Demonstrating command-line completion](https://i.ibb.co/CQTGGLF/terminal-autocomplete.gif)
-
-### Previous Commands
-
-Users can go back to the previous commands or navigate the previously typed commands by pressing Up & Down Arrows.
-
-![Going back to previous commands with UP Arrow](https://i.ibb.co/vD1pSRv/terminal-up-down.gif)
-
-### View/Clear Command History
-
-previously typed commands can be viewed by typing ‘history’ in the command line. All the command history and terminal screen can be wiped out by typing ‘clear’ or pressing ‘Ctrl + l’.
-
-![Clearing the terminal with 'clear' or 'Ctrl + L' command](https://i.ibb.co/SJBy8Rr/terminal-clear.gif)
-
-## Outro
-
-This is a really fun project, and one special part of this project is I had to focus on logic rather than user-interface (even though this is kind of a frontend project).
-
-## Project Links
-
-- Website: [https://terminal.satnaing.dev/](https://terminal.satnaing.dev/ "https://terminal.satnaing.dev/")
-- Repo: [https://github.com/satnaing/terminal-portfolio](https://github.com/satnaing/terminal-portfolio "https://github.com/satnaing/terminal-portfolio")
+开发完成后运行测试和正式构建，再将项目推送到托管平台。终端界面只是展示形式，作品内容、加载速度和移动端体验仍然是核心。

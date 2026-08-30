@@ -128,7 +128,9 @@ export const GET: APIRoute = async ({ props, url }) => {
                             type: "span",
                             props: {
                               children: [
-                                "by ",
+                                config.site.lang.toLowerCase().startsWith("zh")
+                                  ? "作者："
+                                  : "by ",
                                 {
                                   type: "span",
                                   props: {

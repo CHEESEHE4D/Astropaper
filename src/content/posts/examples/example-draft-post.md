@@ -1,21 +1,15 @@
 ---
-title: Example Draft Post
+title: 中文草稿示例
 author: Sat Naing
 pubDatetime: 2022-06-06T04:06:31Z
-slug: example-draft-post
 featured: false
 draft: true
 tags:
-  - TypeScript
-  - Astro
-description:
-  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-  incididunt ut labore et dolore magna aliqua. Praesent elementum facilisis leo vel
-  fringilla est
+  - 示例
+  - 草稿
+description: 一篇不会出现在生产网站中的中文草稿示例。
 ---
 
-Users cannot see this post because it is in draft.
+这是一篇草稿文章。因为 frontmatter 中设置了 `draft: true`，它可以在本地用于测试 Markdown 写作流程，但不会出现在正式构建的网站中。
 
-## Motivation
-
-rec 1
+准备发布时，请完成内容检查并把 `draft` 改为 `false`。

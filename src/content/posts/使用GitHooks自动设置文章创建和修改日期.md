@@ -414,8 +414,7 @@ modDatetime?: Date | null;
 修改：
 
 ```ts
-modDatetime:
-string | Date | undefined | null;
+modDatetime: string | Date | undefined | null;
 ```
 
 ---

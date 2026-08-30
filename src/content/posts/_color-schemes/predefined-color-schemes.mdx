@@ -2,234 +2,57 @@
 author: Sat Naing
 pubDatetime: 2022-09-26T12:13:24Z
 modDatetime: 2026-05-16T11:29:26.658Z
-title: Predefined color schemes
-slug: predefined-color-schemes
+title: AstroPaper 预设配色方案
 featured: false
 draft: false
 tags:
-  - color-schemes
-description:
-  Some of the well-crafted, updated predefined color schemes for AstroPaper.
-
+  - AstroPaper
+  - 配色
+description: 可直接用于 AstroPaper 的浅色与深色配色方案示例。
 ---
 
-import ResponsiveTable from '@/components/ResponsiveTable.astro';
+如果不想从零设计主题，可以从下面的预设配色开始，再根据自己的品牌色进行调整。替换颜色变量后，应同时检查正文、链接、代码块、标签和搜索界面。
 
-AstroPaper includes a collection of predefined color schemes that can be applied to customize the theme appearance. Each scheme defines a complete set of CSS custom properties (variables) for light and dark modes.
+## Paper Light
 
-## Table of contents
+明亮、克制的纸张风格，适合以长文阅读为主的网站。
 
-## Quick Start
+![Paper Light 配色预览](./assets/paper-light.png)
 
-To apply a predefined color scheme, copy the CSS variable definitions into your theme configuration. For detailed setup instructions, see the [color scheme configuration guide](https://astro-paper.pages.dev/posts/customizing-astropaper-theme-color-schemes/).
+## Jadeite
 
-## CSS Variables Reference
+以翡翠绿色为强调色，整体清爽，适合自然、生活或个人知识库主题。
 
-All color schemes use the following CSS custom properties:
+![Jadeite 配色预览](./assets/jadeite.png)
 
-<ResponsiveTable variant="striped-minimal">
+## Kha Yan
 
-| Variable              | Purpose                                                  |
-| --------------------- | -------------------------------------------------------- |
-| `--background`        | Primary background color                                 |
-| `--foreground`        | Primary text color                                       |
-| `--accent`            | Accent/interactive elements (links, buttons, highlights) |
-| `--accent-foreground` | Text color on accent backgrounds                         |
-| `--muted`             | Secondary background color for subtle sections           |
-| `--muted-foreground`  | Text color for secondary content                         |
-| `--border`            | Border and divider color                                 |
+以紫色为主的深色方案，具有更明显的视觉个性。
 
-</ResponsiveTable>
+![Kha Yan 配色预览](./assets/kha-yan.png)
 
-## Light Schemes
+## Nila
 
-Light color schemes are defined using the CSS selectors `:root` and `[data-theme="light"]`.
+蓝色调配色，视觉稳定，适合技术和文档类博客。
 
-### Paper Light
+![Nila 配色预览](./assets/nila.png)
 
-Default AstroPaper light theme.
+## Ember
 
-![Paper Light](assets/paper-light.png)
+使用温暖的橙红色强调色，适合希望页面更有活力的站点。
 
-```css
-:root,
-[data-theme="light"] {
-  --background: #fdfdfd;
-  --foreground: #282728;
-  --accent: #006cac;
-  --accent-foreground: #ffffff;
-  --muted: #e6e6e6;
-  --muted-foreground: #6b7280;
-  --border: #ece9e9;
-}
-```
+![Ember 配色预览](./assets/ember.png)
 
-### Kha-Yan
+## Pyit Tine Htaung
 
-Purple-focused light scheme with warm background.
+对比度鲜明的配色方案，重点内容更容易被识别。
 
-![Kha-Yan](assets/kha-yan.png)
+![Pyit Tine Htaung 配色预览](./assets/pyit-tine-htaung.png)
 
-```css
-:root,
-[data-theme="light"] {
-  --background: #fefaec;
-  --foreground: #120e01;
-  --accent: #6e10cf;
-  --accent-foreground: #fefaec;
-  --muted: #dcdcdc;
-  --muted-foreground: #6b7280;
-  --border: #cdc4d6;
-}
-```
+## Espresso
 
-### Nila
+以咖啡色和暖色中性色为主，适合偏沉稳、复古的阅读体验。
 
-Light purple scheme with cool blue undertones.
+![Espresso 配色预览](./assets/espresso.png)
 
-![Nila](assets/nila.png)
-
-```css
-:root,
-[data-theme="light"] {
-  --background: #f6f6fb;
-  --foreground: #0c0c19;
-  --accent: #6760b4;
-  --accent-foreground: #f3f3f3;
-  --muted: #dddcea;
-  --muted-foreground: #54515b;
-  --border: #d8d6ec;
-}
-```
-
-### Jadeite
-
-Teal-accented light scheme with neutral background.
-
-![Jadeite](assets/jadeite.png)
-
-```css
-:root,
-[data-theme="light"] {
-  --background: #f6fcf7;
-  --foreground: #060b07;
-  --accent: #027c6d;
-  --accent-foreground: #ffffff;
-  --muted: #c9e4e2;
-  --muted-foreground: #6b7280;
-  --border: #d4e1df;
-}
-```
-
-### Pyit Tine Htaung
-
-Red and gold accent scheme with warm tones.
-
-![Pyit Tine Htaung](assets/pyit-tine-htaung.png)
-
-```css
-:root,
-[data-theme="light"] {
-  --background: #fffaf6;
-  --foreground: #060503;
-  --accent: #aa0215;
-  --accent-foreground: #ffcf75;
-  --muted: #ffdc98;
-  --muted-foreground: #54515b;
-  --border: #ffdc98;
-}
-```
-
-## Dark Schemes
-
-Dark color schemes are defined using the CSS selector `[data-theme="dark"]`.
-
-### Paper Dark
-
-Original AstroPaper dark theme with cyan accents.
-
-![AstroPaper 1 default dark theme](https://user-images.githubusercontent.com/53733092/215769153-13b0ad8d-5ba2-44b1-af06-e5ae61293f62.png)
-
-```css
-[data-theme="dark"] {
-  --background: #2f3741;
-  --foreground: #e6e6e6;
-  --accent: #1ad9d9;
-  --accent-foreground: #0d2b2b;
-  --muted: #596b81;
-  --muted-foreground: #8faabb;
-  --border: #3b4655;
-}
-```
-
-### Paper Dark II
-
-Current default dark theme with orange accents.
-
-![new dark color scheme - low contrast](https://user-images.githubusercontent.com/53733092/215772856-d5b7ae35-ddaa-4ed6-b0bf-3fa5dbcf834c.png)
-
-```css
-[data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #ff6b01;
-  --accent-foreground: #ffffff;
-  --muted: #343f60;
-  --muted-foreground: #afb9ca;
-  --border: #ab4b08;
-}
-```
-
-### Deep Purple
-
-Vibrant magenta accents dark scheme.
-
-![AstroPaper v3 new theme](https://github.com/satnaing/astro-paper/assets/53733092/c8b5d7e1-a3bc-4852-a5ad-4abf7b3cec79)
-
-```css
-[data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #eb3fd3;
-  --accent-foreground: #1a0d1a;
-  --muted: #513f51;
-  --muted-foreground: #c09abc;
-  --border: #642451;
-}
-```
-
-### Ember
-
-Warm, muted dark scheme with red accents.
-
-![Ember](assets/ember.png)
-
-```css
-[data-theme="dark"] {
-  --background: #1a1a1a;
-  --foreground: #f5efe4;
-  --accent: #ff3737;
-  --accent-foreground: #1a1a1a;
-  --muted: #38342f;
-  --muted-foreground: #a59a8c;
-  --border: #6f5648;
-}
-```
-
-### Espresso
-
-Brown-focused warm dark scheme.
-
-![Coffee](assets/espresso.png)
-
-```css
-[data-theme="dark"] {
-  --background: #2f2f2f;
-  --foreground: #ebe5e1;
-  --accent: #ee781e;
-  --accent-foreground: #1a1a1a;
-  --muted: #4f4b44;
-  --muted-foreground: #ddbfa7;
-  --border: #6f5648;
-}
-```
+应用方案后请运行本地预览，并分别检查浅色和深色模式。颜色不仅要好看，还要确保正文、次要文字和链接具有足够的可读性。
